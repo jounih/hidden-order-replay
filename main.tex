@@ -1,0 +1,162 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,microtype,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{115965}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink} REVERSIBLE HISTORIES \quad / \quad RESEARCH NOTE}\rhead{\small\thepage}
+\newcommand{\sect}[1]{\section*{\color{ink}#1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\raggedbottom
+\begin{document}
+{\huge\bfseries How much of a past survives replay?}
+
+{\large Scalar endpoint comparisons of noncommuting arithmetic histories}
+
+Research note \quad / \quad 16 December 2026
+
+\sect{1 \quad Two experiments with very different answers}
+
+A device executes $n$ reversible instructions. It hides their order and values. We ask how much of the execution an outside observer can reconstruct. Throughout, the instructions are the twelve quaternion letters of \emph{Closed commutator alphabets}. They generate a group of order 120.
+
+\textbf{Passive observations.} A single final group element has at most 120 values. Even the unordered multiset of \emph{all prefix endpoints}, with repetitions and every mutual inner product, can hide an exponentially large family of words. Take noncommuting letters $x,y$. Both have order ten. Concatenate $m$ blocks $x^{10}$ and $m$ blocks $y^{10}$ in any order. Every block starts and ends at the identity. All $\binom{2m}{m}$ words have the same prefix census. Even distinguishing the first and last points does not help. No extra deterministic processing of those data can separate the words.
+
+\textbf{Controlled replay.} Give each event a persistent handle unrelated to its time. For any set $S$ of handles the device can skip those events and multiply the remaining fixed letters in their original order, returning an opaque endpoint $P_S$. The sole numerical observation is
+\[
+                 K(S,T)=2\operatorname{Re}(P_S P_T^{-1}).
+\]
+No intermediate states, group coordinates, timestamps or oriented axes are reported. Masks are known. This assumes repeatability and selective access to events. It excludes processes in which erasing an event changes later instructions.
+
+\textbf{Result.} At most two omissions per replay suffice to recover everything distinguishable by \emph{arbitrary} masks. The residual ambiguities are a common conjugation, global reversal with inversion of the letters, and adjacent exchanges of commuting events. These are exact symmetries of every reading.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Largest mask & Scalar comparisons & Guarantee\\
+\midrule
+Two events & $\Theta(n^2)$ worst case & Deterministic\\
+Arbitrary & $O(n\log(n/\delta))$ expected & Failure at most $\delta$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The second bound is optimal in order for fixed small error. These are oracle costs. The device may still spend linear work on each replay. Neither result inverts a lone group element.
+
+\newpage
+\sect{2 \quad Turn deletion into multiplication}
+
+Write $g_i$ for the hidden instruction with handle $i$ and $p_i$ for the full product strictly preceding it. The symbols $i<j$ on this page denote actual execution order. Define
+\[
+        P=P_\varnothing,\qquad d_i=p_i g_i^{-1}p_i^{-1}.
+\]
+If $S=\{i_1<\cdots<i_k\}$ then
+\[
+ \boxed{\ P_S P^{-1}=d_{i_1}\cdots d_{i_k}.\ }
+\]
+Indeed left multiplication by $d_i$ removes $g_i$ provided the prefix is still intact. Remove events from last to first. Right translation by $P^{-1}$ preserves the entire table $K$. Thus the empty mask becomes $1$, a singleton becomes a conjugated inverse, and the double deletion of $i,j$ becomes either $d_i d_j$ or $d_j d_i$. The unknown prefix is absorbed by the singleton.
+
+\textbf{An internal ruler.} Put $\phi=(1+\sqrt5)/2$. In scalar and imaginary coordinates the letters are
+\[
+ \frac12(\phi,\,0,\,\pm1,\,\pm(\phi-1))
+\]
+with cyclic permutations of the imaginary slots. They form one conjugacy class closed under inversion. Their six unoriented axes are the pairs $\{x,x^{-1}\}$. Two letters commute exactly on the same axis. For a fixed letter the other ten nonparallel choices fall into two sets of five by dot product. Conjugating by the fixed letter rotates each set transitively. These facts also follow by enumerating the exact multiplication table supplied with the paper.
+
+Pick a singleton $i$ and find a nonparallel singleton $j$ by dot products. If none exists, all letters share an axis. Their relative signs are read directly and all orders agree observationally. Otherwise choose the arrow by declaring $i$ earlier than $j$. Reversing the entire original word and inverting each letter replaces every $P_S$ by its inverse, preserving $K$ and justifying this choice.
+
+Now choose any model pair $x,y$ at the observed angle. A common conjugation realizes it by the orbit property above. Four endpoints give the basis
+\[
+                    1,\quad x,\quad y,\quad xy .
+\]
+The last imaginary part includes $\operatorname{Im}x\times\operatorname{Im}y$, perpendicular to the first two imaginary axes and nonzero. Four scalar comparisons with this basis therefore identify any translated endpoint, using a table of just 120 rows. No externally oriented measurement was used.
+
+\newpage
+\sect{3 \quad Exact inversion and its price}
+
+For each pair on distinct axes, decode the translated double omission. The two possible products are distinct, so we learn which event preceded the other. Direct a precedence edge accordingly and take any topological ordering. In that order start with $p=1$ and repeat
+\[
+                       g_i=p^{-1}d_i^{-1}p,\qquad p\leftarrow p g_i.
+\]
+This exactly inverts the change of variables on page 2 for every fixed order.
+
+Two linear extensions differ by adjacent exchanges of incomparable events. To see it, move the first event of one extension left in the other, then recurse. Each crossed event is incomparable and hence commutes in the $d$ coordinates. With a common preceding $p$, commuting adjacent $d$'s undo to commuting original moves in the same conjugated axis. Their swap leaves the next prefix unchanged. Every masked product is thus preserved. This proves completeness, including for masks never queried.
+
+This last ordering step is the familiar partial commutation principle, related to the \href{https://www.cslib.io/cslib-frontier/CslibFrontier/Computability/Languages/Trace/Basic.html}{Cori--Perrin projection lemma}. Here the letters and the dependence comparisons must first be recovered from scalar observations.
+
+\textbf{Why exhaustive pairs can be necessary.} Give the observer even the translated endpoints. Take two sets of $m$ handles carrying $d=x$ and $d=y$, respectively, with $xy\ne yx$. In the baseline all $x$ precede all $y$. For any chosen cross pair put that $x$ last in its block and that $y$ first in its block and exchange them. The inverse recursion supplies a legal original word for each alternative. Among masks of size at most two, only the chosen double changes. Each scalar reading touches at most two such masks. A deterministic algorithm must cover all $m^2$ possibilities on the baseline. For $m\ge2$ the alternatives change the observable order even modulo reversal.
+
+\textbf{Why arbitrary masks cannot beat sorting in general.} Interleave the two types strictly, permuting handles independently within each type. There are $(m!)^2$ orders. Every consecutive pair is comparable, so these determine total chains. At most a constant factor is lost to the global symmetries. Each reading has a fixed finite alphabet. Thus $\Omega(n\log n)$ readings are necessary, even at fixed error below $1/2$ by counting leaves under the uniform input distribution. For expected costs truncate at a sufficiently large constant times the mean and apply Markov's inequality.
+
+\newpage
+\sect{4 \quad Pooling omissions closes the query gap}
+
+Separate the six axes. For each of the at most fifteen two-axis projections recover the sequence of monochrome runs. A run contains events on one axis with either sign. Stitch the orders by imposing precedence from every run to the next, using one auxiliary barrier per run. The resulting graph is linear in size. It encodes exactly the comparisons of page 3.
+
+\textbf{A recursive split.} Choose a uniform event $p$ in a mixed subproblem. Call its axis red. Compare every blue event with $p$ individually to separate the blue sets $L$ before it and $R$ after it. All other reds must be classified as earlier than some $L$, later than some $R$, or in the pivot's own red run.
+
+Choose a random half-sample $M$ of $L$ by independent fair bits. For each pending red $i$ compare the decoded product for $M\cup\{i\}$ with
+\[
+                        \left(\prod_{j\in M}d_j\right)d_i .
+\]
+The blue product is known without ordering. A mismatch proves $i$ belongs on the left. Symmetrically sample $R$ with the red factor placed first. Recurse on the two strict sides and keep all remaining reds with $p$.
+
+\textbf{Cancellation cannot hide a separator reliably.} For a misplaced red the test misses precisely when the product of the sampled blue events on its wrong side commutes with it. Fix all coins except one wrong-side blue. If both settings missed, their quotient, this single blue letter, would commute with red. Impossible. Hence the chance of a miss is at most $1/2$ per independent round even with inverse letters. Share each mask across all pending reds. Independence between reds is unnecessary.
+
+Take $r=\lceil\log_2(10n^2/\delta)\rceil$ rounds. There are at most $5n^2$ pivot-event tests across projections, each with two sides. A union bound gives the claim. Small pools can instead be exhausted. The implementation also switches to exhaustive checks halfway through if the entire pool fits in the remaining rounds.
+
+\textbf{Cost.} Strictly separated events take an expected constant number of rounds by the geometric tail. Equal-run events spend at most $r$ and are removed once. Each child is contained strictly to one side of the uniform pivot, even if a miss removed additional events. The usual random quicksort bound therefore gives $O(n\log n+nr)$ expected scalar reads, counting four per decoded product. Constructing shared masks explicitly adds at most $O(nr\log n)$ expected local work with shared subset references. The proof assumes independent coins. The seeded test is a reproducible simulation.
+
+\newpage
+\sect{5 \quad How many bits remain hidden?}
+
+Fix a choice of global frame and arrow. In the recovered order let each maximal single-axis run have length $r$ and $k$ letters of one sign. Consecutive runs are fully ordered with respect to each other. Permutations inside a run are the entire residual freedom. The numbers of possible tagged schedules and untagged letter sequences in this fixed representative are respectively
+\[
+                  \prod_{\rm runs} r!,\qquad
+                  \prod_{\rm runs}\binom{r}{k}.
+\]
+These are counts before quotienting any additional global symmetries. They quantify actual loss, even with unlimited access to the device.
+
+For independent uniform original letters the $d$ sequence is also independent uniform by the triangular bijection. The six axes are equiprobable. The expected density of runs of length $r$ away from the ends is $(5/6)^2(1/6)^{r-1}$. Conditional on $r$, the sign count is binomial with parameter $1/2$. Thus the limiting mean log-count in bits per event is
+\[
+ \sum_{r\ge1}\frac{25}{36}\,6^{1-r}
+ \begin{cases}
+   \log_2(r!) &\text{tagged}\quad(\simeq0.1851),\\
+   2^{-r}\sum_k\binom rk\log_2\binom rk &\text{letters}\quad(\simeq0.0890).
+ \end{cases}
+\]
+End effects vanish by the summable geometric tail. Operationally, the inverse can recover all observable order while leaving exponentially many possible literal histories.
+
+\textbf{Checks.} The code uses exact integer quaternion tables. The slow meter actually omits events and replays the original word. For larger tests a simulator uses the deletion identity internally and caches partial products. The decoder sees only the scalar callback in both cases. The check independently replays fresh masks on the original letters and the reconstruction and compares the complete ordered run partition with ground truth.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Events & Pair reads excluding setup & Pooled reads with setup & Runs\\
+\midrule
+64 & 6,804 & 11,606 & 53\\
+512 & 435,116 & 209,338 & 435\\
+2,048 & 6,984,888 & 1,128,731 & 1,705\\
+8,192 & 111,833,660 & 5,317,198 & 6,793\\
+\bottomrule
+\end{tabular}
+\end{center}
+The pair column is four times the exact number of cross-axis pairs. The largest two entries are counts, not timed runs. The sample uses seed 43, pivot seed 5 and $\delta=2^{-32}$. No noise, hidden mask identities or changing event values are modeled. The result concerns controlled replay of fixed words, not inference of an entire causal universe from a final state.
+\newpage
+\sect{6 \quad Erase the handles and the threshold moves}
+
+Suppose each replay loses its mask identity. Give the observer the entire multiset of actual group endpoints for each omission count through $k$. This is stronger than all pairwise distances on these anonymous multisets. It retains multiplicities but no incidence links between masks.
+
+\textbf{Exact twins at every depth.} Choose nonparallel letters $x,y$. Set $U_0=x x^{-1}$ and $V_0=y y^{-1}$ as words. Recursively concatenate
+\[
+                  U_{j+1}=U_j V_j,\qquad V_{j+1}=V_j U_j .
+\]
+These length $2^{k+1}$ words have identical anonymous endpoint counts through $k$ omissions and different group counts at $k+1$. In particular, writing $A=x x^{-1}, B=y y^{-1}$, the eight-event histories $ABBA$ and $BAAB$ match through two omissions. A common suffix may be appended to break relabeling symmetries.
+
+\textbf{Proof.} In the real group algebra keep different group elements as independent symbols $[g]$, even when their quaternion coordinates add to zero. Use a central marker $t$ and write
+\[
+        P_w(t)=\prod_{g\text{ in }w}([g]+t[1]).
+\]
+Its coefficient of degree $j$ is the complete endpoint census with $j$ omissions. All blocks have constant coefficient $[1]$. If $P_U-P_V$ starts at degree $s$, then $P_{UV}-P_{VU}=[P_U-P_V,P_V-[1]]$ starts no earlier than $s+1$, where the bracket denotes an additive commutator.
+
+Put $X=[x]+[x^{-1}]$, $Y=[y]+[y^{-1}]$. The difference starts with $X-Y$ at depth zero, then $[X,Y]$ at depth one. This is nonzero since $xy$ cannot equal $y^{\pm1}x^{\pm1}$ for nonparallel axes. The two imaginary components in their plane fix both signs and the transverse component reverses. At every subsequent step the leading difference is commuted with $2^{j-1}(X+Y)$. In the faithful real regular representation $X+Y$ is symmetric. In its eigenbasis commutation multiplies each entry by an eigenvalue difference. Since $[X,Y]=[X,X+Y]$, some nonzero entry survives forever. \hfill$\square$
+
+Any concatenation of $m$ depth-$k$ blocks therefore gives the same truncated census for $2^m$ distinct words. Starting instead with $x^{10}$ and $y^{10}$ avoids immediate inverse moves and gives the same lower bound on ambiguity. More generally there are at most $\prod_{j=0}^k(1+\binom nj)^{120}$ possible censuses. Even for two noncommuting letters, separating all words requires $k=\Omega(\sqrt{n/\log n})$ by counting. The recursive trick resembles \href{https://users.cms.caltech.edu/~schulman/Papers/reconstruction_subsequences.pdf}{subsequence reconstruction}. Here the data are products of long surviving words.
+\end{document}
